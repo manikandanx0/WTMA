@@ -1,0 +1,432 @@
+/* ============================================
+   KAIRO BOOKSTORE - MASTER STYLESHEET
+   Dark Theme with Purple Accents
+   ============================================ */
+
+/* ============================================
+   1. ROOT & GLOBAL STYLES
+   ============================================ */
+
+:root {
+  /* Classical Greek/Stoic Color Palette */
+  --color-primary: #5C4033;          /* terracotta clay */
+  --color-primary-dark: #3E2723;     /* dark earth */
+  --color-primary-light: #8B6F47;    /* warm bronze */
+
+  --color-bg-dark: #F8F6F1;          /* linen white */
+  --color-bg-secondary: #EFEFEA;     /* stone white */
+  --color-bg-tertiary: #E8E5DF;      /* parchment */
+
+  --color-text-primary: #1A1A1A;     /* charcoal black */
+  --color-text-secondary: #504A42;   /* muted brown */
+
+  --color-border: #D4CCBE;           /* sage stone */
+  --color-accent: #8B7355;           /* antique bronze */
+
+    /* Typography */
+    --font-sans: 'Georgia', 'Garamond', serif;
+    --font-weight-regular: 400;
+    --font-weight-medium: 500;
+    --font-weight-bold: 700;
+    
+    /* Spacing */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 3rem;
+    
+    /* Border Radius */
+    --border-radius-sm: 2px;
+    --border-radius-md: 4px;
+    --border-radius-lg: 6px;
+    
+    /* Transitions */
+    --transition-fast: 0.2s ease;
+    --transition-standard: 0.5s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* ============================================
+   2. BODY & GENERAL LAYOUT
+   ============================================ */
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--color-bg-dark);
+    color: var(--color-text-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* ============================================
+   3. TYPOGRAPHY
+   ============================================ */
+
+h1 {
+    font-family: var(--font-sans);
+    font-size: 2.5rem;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-lg);
+    text-shadow: none;
+    letter-spacing: 0.8px;
+    border-bottom: 2px solid var(--color-border);
+    padding-bottom: var(--spacing-sm);
+}
+
+h2 {
+    font-family: var(--font-sans);
+    font-size: 2rem;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-md);
+    margin-top: var(--spacing-lg);
+}
+
+h3 {
+    font-family: var(--font-sans);
+    font-size: 1.5rem;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-sm);
+}
+
+h4 {
+    font-family: var(--font-sans);
+    font-size: 1.1rem;
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-primary);
+}
+
+p {
+    font-size: 1rem;
+    color: var(--color-text-secondary);
+    margin-bottom: var(--spacing-sm);
+}
+
+/* ============================================
+   4. LINKS & NAVIGATION
+   ============================================ */
+
+a {
+    color: var(--color-primary-light);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+    font-weight: var(--font-weight-medium);
+}
+
+a:hover {
+    color: var(--color-primary);
+    text-decoration: underline;
+}
+
+a:focus {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+/* ============================================
+   5. LISTS
+   ============================================ */
+
+ul, ol {
+    margin-left: var(--spacing-lg);
+    margin-bottom: var(--spacing-md);
+}
+
+ul {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+li {
+    margin-bottom: var(--spacing-sm);
+    padding-left: var(--spacing-lg);
+    position: relative;
+}
+
+
+
+/* ============================================
+   6. FORMS & INPUTS
+   ============================================ */
+
+form {
+    max-width: 500px;
+    background-color: var(--color-bg-secondary);
+    padding: var(--spacing-lg);
+    border-radius: var(--border-radius-lg);
+    border: 1px solid var(--color-border);
+}
+
+label {
+    display: block;
+    margin-bottom: var(--spacing-xs);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-primary);
+    font-size: 0.95rem;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="number"],
+select,
+textarea {
+    width: 100%;
+    padding: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+    background-color: var(--color-bg-tertiary);
+    color: var(--color-text-primary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-sm);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    transition: all var(--transition-fast);
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="email"]:focus,
+input[type="number"]:focus,
+select:focus,
+textarea:focus {
+    background-color: #FFFFFF;
+    border-color: var(--color-primary);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(92, 64, 51, 0.1);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 120px;
+    font-family: var(--font-sans);
+}
+
+/* ============================================
+   7. BUTTONS
+   ============================================ */
+
+input[type="submit"],
+button {
+    background-color: var(--color-primary);
+    color: var(--color-bg-secondary);
+    border: none;
+    padding: var(--spacing-sm) var(--spacing-lg);
+    cursor: pointer;
+    border-radius: var(--border-radius-sm);
+    font-weight: var(--font-weight-bold);
+    font-size: 1rem;
+    transition: all var(--transition-fast);
+    font-family: var(--font-sans);
+}
+
+input[type="submit"]:hover,
+button:hover {
+    background-color: var(--color-primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(62, 39, 35, 0.25);
+}
+
+input[type="submit"]:active,
+button:active {
+    transform: translateY(0);
+}
+
+input[type="submit"]:focus,
+button:focus {
+    outline: 2px solid var(--color-primary-light);
+    outline-offset: 2px;
+}
+
+/* ============================================
+   8. TABLES
+   ============================================ */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: var(--spacing-lg);
+    background-color: var(--color-bg-secondary);
+    border-radius: var(--border-radius-md);
+    overflow: hidden;
+}
+
+th {
+    background-color: var(--color-primary);
+    color: var(--color-text-primary);
+    padding: var(--spacing-md);
+    text-align: left;
+    font-weight: var(--font-weight-bold);
+}
+
+td {
+    border: 1px solid var(--color-border);
+    padding: var(--spacing-md);
+}
+
+tr:hover {
+    background-color: var(--color-bg-tertiary);
+}
+
+tr:nth-child(even) {
+    background-color: rgba(92, 64, 51, 0.05);
+}
+
+/* ============================================
+   9. CAROUSEL STYLES
+   ============================================ */
+
+.carousel {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    margin: var(--spacing-xl) auto;
+    overflow: hidden;
+    border: 2px solid var(--color-primary);
+    border-radius: var(--border-radius-lg);
+    background: #FFFFFF;
+    box-shadow: 0 4px 16px rgba(92, 64, 51, 0.15);
+}
+
+.carousel-inner {
+    display: flex;
+    transition: transform var(--transition-standard);
+}
+
+.book {
+    min-width: 300px;
+    padding: var(--spacing-md);
+    box-sizing: border-box;
+}
+
+.book img {
+    width: 80%;
+    object-fit: cover;
+    border-radius: var(--border-radius-md);
+    transition: transform var(--transition-fast);
+}
+
+.book img:hover {
+    transform: scale(1.05);
+}
+
+.book h4 {
+    margin-top: var(--spacing-sm);
+    color: var(--color-text-primary);
+}
+
+.book p {
+    color: var(--color-primary-light);
+    font-weight: var(--font-weight-bold);
+}
+
+.prev, .next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    color: var(--color-accent);
+    border: none;
+    padding: var(--spacing-sm);
+    cursor: pointer;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-fast);
+    z-index: 10;
+}
+
+.prev {
+    left: var(--spacing-sm);
+}
+
+.next {
+    right: var(--spacing-sm);
+}
+
+.prev:hover, .next:hover {
+    background-color: var(--color-primary-dark);
+    transform: translateY(-50%) scale(1.1);
+    box-shadow: 0 4px 12px rgba(62, 39, 35, 0.3);
+}
+
+/* ============================================
+   10. ACCESSIBILITY
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ============================================
+   11. RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2rem;
+    }
+    
+    h2 {
+        font-size: 1.5rem;
+    }
+    
+    .carousel {
+        max-width: 100%;
+        margin: var(--spacing-lg) var(--spacing-sm);
+    }
+    
+    .book {
+        min-width: 250px;
+        padding: var(--spacing-sm);
+    }
+    
+    form {
+        padding: var(--spacing-md);
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 1.5rem;
+    }
+    
+    h2 {
+        font-size: 1.2rem;
+    }
+    
+    .carousel {
+        border-radius: var(--border-radius-md);
+    }
+    
+    .book {
+        min-width: 100%;
+        padding: var(--spacing-sm);
+    }
+    
+    .prev, .next {
+        padding: 6px;
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+}

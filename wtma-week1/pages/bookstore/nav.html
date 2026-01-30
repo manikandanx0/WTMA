@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navigation - Kairo Bookstore</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            padding: var(--spacing-lg) var(--spacing-md);
+            border-right: 2px solid var(--color-primary);
+            min-height: 100vh;
+        }
+        h3 {
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            margin-bottom: var(--spacing-lg);
+        }
+        ul li {
+            margin-bottom: var(--spacing-md);
+            padding-left: 0;
+        }
+        ul li:before {
+            content: none;
+        }
+        a {
+            display: block;
+            padding: var(--spacing-sm);
+            border-radius: var(--border-radius-sm);
+            transition: all var(--transition-fast);
+        }
+        a:hover {
+            background-color: rgba(92, 64, 51, 0.12);
+            text-decoration: none;
+            transform: translateX(5px);
+        }
+    </style>
+</head>
+<body>
+    <h3>📖 Menu</h3>
+    <ul>
+        <li><a href="catalogue.html" target="content"> Catalogue</a></li>
+        <li><a href="login.html" target="content"> Login</a></li>
+        <li><a href="registration.html" target="content"> Register</a></li>
+    </ul>
+</body>
+</html>
